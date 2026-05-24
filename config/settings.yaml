@@ -1,0 +1,53 @@
+# TrafficAnalyticsITS Configuration
+
+detection:
+  model_path: "yolov8n.pt"
+  confidence_threshold: 0.3
+  iou_threshold: 0.45
+  target_classes: ["car", "motorcycle", "bus", "truck", "bicycle", "person"]
+
+tracking:
+  max_age: 30             # Lost track patience (frames)
+  min_hits: 3             # Min hits to confirm a track
+  iou_threshold: 0.3      # Tracker IoU threshold for matching
+
+density:
+  grid_size_x: 8
+  grid_size_y: 8
+  ema_alpha: 0.1          # Exponential moving average factor for density smoothing
+
+heatmap:
+  window_seconds: 10
+  kernel_size: 51
+  sigma: 15.0
+  alpha: 0.5              # Blending alpha
+
+congestion:
+  # thresholds for Congestion Index (0-100)
+  threshold_moderate: 40
+  threshold_congested: 70
+  threshold_severe: 90
+  hysteresis_margin: 5
+
+risk:
+  prediction_horizon: 3.0 # seconds
+  ttc_threshold_low: 5.0
+  ttc_threshold_medium: 3.0
+  ttc_threshold_high: 1.5
+  ttc_threshold_critical: 0.5
+  proximity_threshold: 50 # pixels (max distance to consider collision)
+
+spatiotemporal:
+  event_history_max: 10000
+
+engine:
+  target_fps: 30
+  frame_skip_latency_threshold: 0.033 # seconds
+
+zones:
+  - id: "entry_lane_1"
+    name: "North Entry"
+    polygon: [[100, 100], [300, 100], [300, 300], [100, 300]]
+  - id: "exit_lane_1"
+    name: "South Exit"
+    polygon: [[400, 400], [600, 400], [600, 600], [400, 600]]
